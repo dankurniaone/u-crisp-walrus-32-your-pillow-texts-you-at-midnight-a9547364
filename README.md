@@ -7,9 +7,8 @@
 My entry for the make.fun "Your Pillow Texts You at Midnight" bounty:
 https://make.fun/bounty/u-crisp-walrus-32-your-pillow-texts-you-at-midnight-a9547364
 
-One line, sent at midnight by a pillow that has been listening to a lost
-earbud's true crime podcast through its own seam for hours. It knows how
-the episode ends. It is not telling.
+One line, sent at midnight by a pillow that heard too much sleep talk.
+It wants $20. The hallway fern wants a cut too.
 
 ## Run it
 
