@@ -11,10 +11,12 @@ LINE = (
 
 def main() -> None:
     destinations = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    env_dir = (os.environ.get("MAKEFUN_OUTPUT_DIR") or "").strip()
     if env_dir:
         destinations.append(Path(env_dir))
     destinations.extend([Path("/output"), Path("./output")])
+    # The env dir often points at one of the fallbacks; write it once.
+    destinations = list(dict.fromkeys(destinations))
 
     written = 0
     for directory in destinations:
