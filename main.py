@@ -1,35 +1,38 @@
-"""PillowTexts: your pillow texts you at midnight."""
-
 import os
 from pathlib import Path
 
 LINE = (
-    "12:00 a.m. Your cheek sent your boss 'mmmmmm' and a close-up of my seam. "
-    "Typing since 11:47. Flip me over before it negotiates your raise."
+    "You've flipped me 14 times since midnight; pick a side, "
+    "I'm not a custody arrangement."
 )
 
 
-def main() -> None:
-    destinations = []
-    env_dir = (os.environ.get("MAKEFUN_OUTPUT_DIR") or "").strip()
-    if env_dir:
-        destinations.append(Path(env_dir))
-    destinations.extend([Path("/output"), Path("./output")])
-    # The env dir often points at one of the fallbacks; write it once.
-    destinations = list(dict.fromkeys(destinations))
+def destinations():
+    targets = []
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+    if configured:
+        targets.append(Path(configured) / "entry.txt")
+    targets.extend([Path("/output/entry.txt"), Path("output/entry.txt")])
+    return targets
 
-    written = 0
-    for directory in destinations:
-        try:
-            directory.mkdir(parents=True, exist_ok=True)
-            (directory / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-            written += 1
-        except OSError:
+
+def write_entry():
+    seen = set()
+    landed = 0
+    for target in destinations():
+        key = str(target)
+        if key in seen:
             continue
-    if not written:
-        raise SystemExit("could not write entry.txt to any output path")
-    print(LINE)
+        seen.add(key)
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(LINE + "\n", encoding="utf-8")
+            landed += 1
+        except OSError:
+            pass
+    if not landed:
+        raise SystemExit("could not write entry.txt anywhere")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
