@@ -9,15 +9,22 @@ LINE = (
 
 
 def main() -> None:
-    paths = [
+    # Cwd and script dir are often the same place; write each file once,
+    # and fail loudly instead of silently producing no entry at all.
+    candidates = [
         Path.cwd() / "entry.txt",
         Path(__file__).resolve().parent / "entry.txt",
     ]
+    paths = list(dict.fromkeys(p.resolve() for p in candidates))
+    written = 0
     for path in paths:
         try:
             path.write_text(LINE + "\n", encoding="utf-8")
+            written += 1
         except OSError:
             continue
+    if not written:
+        raise SystemExit("could not write entry.txt to any candidate path")
     print(LINE)
 
 
