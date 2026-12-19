@@ -1,5 +1,6 @@
 """PillowTexts: your pillow texts you at midnight."""
 
+import os
 from pathlib import Path
 
 LINE = (
@@ -9,22 +10,22 @@ LINE = (
 
 
 def main() -> None:
-    # Cwd and script dir are often the same place; write each file once,
-    # and fail loudly instead of silently producing no entry at all.
-    candidates = [
-        Path.cwd() / "entry.txt",
-        Path(__file__).resolve().parent / "entry.txt",
-    ]
-    paths = list(dict.fromkeys(p.resolve() for p in candidates))
+    destinations = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        destinations.append(Path(env_dir))
+    destinations.extend([Path("/output"), Path("./output")])
+
     written = 0
-    for path in paths:
+    for directory in destinations:
         try:
-            path.write_text(LINE + "\n", encoding="utf-8")
+            directory.mkdir(parents=True, exist_ok=True)
+            (directory / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
             written += 1
         except OSError:
             continue
     if not written:
-        raise SystemExit("could not write entry.txt to any candidate path")
+        raise SystemExit("could not write entry.txt to any output path")
     print(LINE)
 
 
