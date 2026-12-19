@@ -7,8 +7,9 @@
 My entry for the make.fun "Your Pillow Texts You at Midnight" bounty:
 https://make.fun/bounty/u-crisp-walrus-32-your-pillow-texts-you-at-midnight-a9547364
 
-One line, sent at midnight by a pillow that heard too much sleep talk.
-It wants $20. The hallway fern wants a cut too.
+One line from a pillow at midnight. Your cheek has been texting your
+boss from on top of it, and the pillow would like you to flip it over
+before the raise talks start.
 
 ## Run it
 
